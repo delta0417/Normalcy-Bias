@@ -16,7 +16,7 @@ type Component5Props = {
 };
 
 function Component5({ className, prop1 }: Component5Props) {
-  const [revealed, interaction] = useVariant(500);
+  const [revealed, interaction] = useVariant();
   const is2 = prop1 ? prop1 === "베리언트2" : revealed;
   return (
     <section {...interaction} aria-label="Stay connected" data-scene="Component5" data-instance-id="2011:899" data-revealed={is2} className={className || "h-[891px] relative w-[1714px]"} data-node-id={is2 ? "2011:722" : "2011:720"}>
@@ -66,7 +66,7 @@ type Component4Props = {
 };
 
 function Component4({ className, prop1 }: Component4Props) {
-  const [revealed, interaction] = useVariant(500);
+  const [revealed, interaction] = useVariant();
   const is2 = prop1 ? prop1 === "베리언트2" : revealed;
   return (
     <section {...interaction} aria-label="Exhibition dates and venue" data-scene="Component4" data-instance-id="2011:898" data-revealed={is2} className={className || "h-[830px] relative w-[1642px]"} data-node-id={is2 ? "2011:666" : "2011:664"}>
@@ -96,7 +96,7 @@ type Component3Props = {
 };
 
 function Component3({ className, prop1 }: Component3Props) {
-  const [revealed, interaction] = useVariant(500);
+  const [revealed, interaction] = useVariant();
   const is2 = prop1 ? prop1 === "베리언트2" : revealed;
   return (
     <section {...interaction} aria-label="About the exhibition" data-scene="Component3" data-instance-id="2011:897" data-revealed={is2} className={className || "h-[928px] relative w-[1698px]"} data-node-id={is2 ? "2011:616" : "2011:614"}>
@@ -130,7 +130,7 @@ type Component2Props = {
 };
 
 function Component2({ className, prop1 }: Component2Props) {
-  const [revealed, interaction] = useVariant(1000);
+  const [revealed, interaction] = useVariant();
   const is2 = prop1 ? prop1 === "베리언트2" : revealed;
   return (
     <section {...interaction} aria-label="Signs of danger" data-scene="Component2" data-instance-id="2011:791" data-revealed={is2} className={className || "h-[560px] relative w-[1474px]"} data-node-id={is2 ? "2011:640" : "2011:638"}>
@@ -148,7 +148,7 @@ type Component1Props = {
 };
 
 function Component1({ className, prop1 }: Component1Props) {
-  const [revealed, interaction] = useVariant(1200);
+  const [revealed, interaction] = useVariant();
   const is2 = prop1 ? prop1 === "베리언트2" : revealed;
   return (
     <section {...interaction} aria-label="Normalcy Bias: Things We Let Pass" data-scene="Component1" data-instance-id="2008:308" data-revealed={is2} className={className || "h-[1055px] relative w-[1920px]"} data-node-id={is2 ? "2008:158" : "2008:156"}>

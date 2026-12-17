@@ -1,52 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useVariant(delay: number) {
+export function useVariant() {
   const [active, setActive] = useState(false);
-  const pointer = useRef(false);
-  const focused = useRef(false);
-  const timer = useRef<number | undefined>(undefined);
+  const section = useRef<HTMLElement>(null);
 
-  function reveal() {
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setActive(true), delay);
-  }
+  useEffect(() => {
+    const element = section.current;
+    if (!element || active) return;
 
-  function reset() {
-    if (pointer.current || focused.current) return;
-    window.clearTimeout(timer.current);
-    setActive(false);
-  }
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setActive(true);
+      return;
+    }
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      setActive(true);
+      observer.disconnect();
+    });
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [active]);
 
   return [active, {
+    ref: section,
     tabIndex: 0,
-    onPointerEnter(event: React.PointerEvent) {
-      if (event.pointerType === "touch") return;
-      pointer.current = true;
-      reveal();
-    },
-    onPointerLeave(event: React.PointerEvent) {
-      if (event.pointerType === "touch") return;
-      pointer.current = false;
-      reset();
-    },
-    onPointerDown(event: React.PointerEvent<HTMLElement>) {
-      if (event.pointerType !== "touch") return;
-      if (document.activeElement === event.currentTarget) {
-        event.preventDefault();
-        event.currentTarget.blur();
-      } else {
-        event.currentTarget.focus({ preventScroll: true });
-      }
-    },
     onFocus() {
-      focused.current = true;
-      reveal();
-    },
-    onBlur() {
-      focused.current = false;
-      reset();
+      setActive(true);
     },
   }] as const;
 }
