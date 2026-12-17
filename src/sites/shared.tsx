@@ -20,7 +20,7 @@ export function useVariant() {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;
       observer.disconnect();
-      revealTimer = window.setTimeout(() => setActive(true), 100);
+      revealTimer = window.setTimeout(() => setActive(true), 400);
     });
 
     observer.observe(element);
