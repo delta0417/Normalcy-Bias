@@ -2,13 +2,14 @@ import { SiteImage, useVariant } from "../shared";
 import { useActiveBreakpoint } from "./breakpoint";
 import "./styles.css";
 
-const imgObject61 = "/assets/582434a20b809cc3ada31195db7738a4d19f3cf0.png";
-const imgObject51 = "/assets/b4496862e610474bbac13511ff6e5194a8eabf40.png";
-const imgObject31 = "/assets/ef3e7fb66c22dc57470cc72a30ebc5c1fa3e5820.png";
-const imgObject41 = "/assets/c0d61cea4a072ede472703727cc47579e124fad8.png";
-const imgImg11 = "/assets/fe2cf71a4e2436499319fd344a1cfd962e936cc5.png";
-const imgObject11 = "/assets/491979473eb29ce554499e824dd5cf2f2c0b8026.png";
-const imgObject21 = "/assets/248f8c49ed4af0bd1765a4e0e610cc399f5aaf9d.png";
+const assets = `${import.meta.env.BASE_URL}assets/`;
+const imgObject61 = `${assets}582434a20b809cc3ada31195db7738a4d19f3cf0.png`;
+const imgObject51 = `${assets}b4496862e610474bbac13511ff6e5194a8eabf40.png`;
+const imgObject31 = `${assets}ef3e7fb66c22dc57470cc72a30ebc5c1fa3e5820.png`;
+const imgObject41 = `${assets}c0d61cea4a072ede472703727cc47579e124fad8.png`;
+const imgImg11 = `${assets}fe2cf71a4e2436499319fd344a1cfd962e936cc5.png`;
+const imgObject11 = `${assets}491979473eb29ce554499e824dd5cf2f2c0b8026.png`;
+const imgObject21 = `${assets}248f8c49ed4af0bd1765a4e0e610cc399f5aaf9d.png`;
 
 type Component5Props = {
   className?: string;
