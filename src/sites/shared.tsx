@@ -16,14 +16,18 @@ export function useVariant() {
       return;
     }
 
+    let revealTimer: number | undefined;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;
-      setActive(true);
       observer.disconnect();
+      revealTimer = window.setTimeout(() => setActive(true), 100);
     });
 
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(revealTimer);
+    };
   }, [active]);
 
   return [active, {
