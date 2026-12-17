@@ -195,8 +195,8 @@ function Component1({ className, prop1 }: Component1Props) {
 }
 
 export default function Desktop() {
-  const { width } = useActiveBreakpoint();
-  const zoom = width < 768 ? 1 : Math.min(1, width / 1920);
+  const { width, compact } = useActiveBreakpoint();
+  const zoom = compact ? 1 : Math.min(1, width / 1920);
   return (
     <main className="site-frame relative bg-black" style={{ zoom, width: zoom < 1 ? 1920 : undefined, height: "6618px" }} data-route="page" data-breakpoint="true" data-breakpoint-id="node-2008_211" data-height="6618" data-name="Desktop" data-node-id="2008:211" data-width="1920">
       <SiteHeader />

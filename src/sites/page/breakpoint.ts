@@ -3,17 +3,28 @@ import { useSyncExternalStore } from "react";
 
 function subscribe(onChange: () => void): () => void {
   window.addEventListener("resize", onChange);
-  return () => window.removeEventListener("resize", onChange);
+  const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(onChange);
+  observer?.observe(document.documentElement);
+  return () => {
+    window.removeEventListener("resize", onChange);
+    observer?.disconnect();
+  };
 }
 
 function getWidth(): number {
-  return window.innerWidth;
+  return document.documentElement.clientWidth;
 }
 
 function getServerWidth(): number {
   return 1920;
 }
 
-export function useActiveBreakpoint(): { width: number } {
-  return { width: useSyncExternalStore(subscribe, getWidth, getServerWidth) };
+function getCompact(): boolean {
+  return window.matchMedia("(max-width: 767px)").matches;
+}
+
+export function useActiveBreakpoint(): { width: number; compact: boolean } {
+  const width = useSyncExternalStore(subscribe, getWidth, getServerWidth);
+  const compact = useSyncExternalStore(subscribe, getCompact, () => false);
+  return { width, compact };
 }
