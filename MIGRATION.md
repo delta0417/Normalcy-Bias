@@ -1,6 +1,6 @@
 # Sites archive migration checklist
 
-The two routes use the archive-generated React and local source fonts and images. The archive has no CMS collections, custom code files, form endpoints, or configured link destinations. Link-like labels remain text.
+The app now serves only `/page`; `/` redirects to it. The source home was removed by request. The table below records the initial archive mapping, including the removed home. `/page` uses the archive-generated React and local source fonts and images. The archive has no CMS collections, custom code files, form endpoints, or configured link destinations. Link-like labels remain text.
 
 Static verification: the native references (1920 × 7560 and 1920 × 6618) and resolved trees were inspected. Asset bytes and resolved copy were checked. A live Make preview was unavailable and no independently accessible source-browser preview was supplied; computed font, responsive rendering, navigation, and timed interaction behavior remain unverified in a browser. The `/page` native reference is black by design in its initial state; its five sections reveal through the source hover variants.
 
