@@ -6,6 +6,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  body {
+    background: #000;
+    color: #fff;
+  }
+
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;

@@ -1,1 +1,14 @@
-{}
+{
+  "title": "Normalcy Bias",
+  "language": "en",
+  "icons": {
+    "icon": ""
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
