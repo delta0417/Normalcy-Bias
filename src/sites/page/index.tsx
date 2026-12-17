@@ -148,6 +148,28 @@ type Component1Props = {
   prop1?: "기본" | "베리언트2";
 };
 
+const menuItems = [
+  { id: "2008:165", label: "Home", width: 74 },
+  { id: "2008:166", label: "About Exhibition", width: 184 },
+  { id: "2008:167", label: "Special Lectures", width: 187 },
+  { id: "2008:168", label: "Instagram Event", width: 184 },
+  { id: "2008:169", label: "Reserve", width: 94 },
+];
+
+function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-30 flex items-center justify-center gap-[200px] bg-black p-[24px]" data-name="Heading" data-node-id="2008:164">
+      {menuItems.map(({ id, label, width }) => (
+        <div key={id} style={{ "--menu-item-width": `${width}px` } as React.CSSProperties} className="relative h-[29px] w-(--menu-item-width) shrink-0" data-name="Nav" data-node-id={id}>
+          <p className="absolute top-0 left-0 font-['Inter:Light',sans-serif] text-[24px] leading-[normal] font-light whitespace-nowrap text-white" data-node-id={`I${id};2005:25`}>
+            {label}
+          </p>
+        </div>
+      ))}
+    </header>
+  );
+}
+
 function Component1({ className, prop1 }: Component1Props) {
   const [revealed, interaction] = useVariant();
   const is2 = prop1 ? prop1 === "베리언트2" : revealed;
@@ -168,35 +190,6 @@ function Component1({ className, prop1 }: Component1Props) {
       <p className={`[word-break:break-word] absolute font-["Inter:Regular",sans-serif] font-normal leading-[normal] not-italic text-[100px] text-center text-white whitespace-nowrap ${is2 ? "inset-[54.31%_25.16%_34.22%_25.16%]" : "inset-[55.26%_25.16%_33.27%_25.16%] opacity-0"}`} data-node-id={is2 ? "2008:163" : "2008:115"}>
         :Things We Let Pass
       </p>
-      <div className={`absolute pointer-events-none ${is2 ? "h-[1055px] inset-0" : "h-[calc(100%+10px)] inset-[-10px_0_0_0]"}`} data-node-id={is2 ? "2008:164" : "2008:116"}>
-        <div className={`bg-black content-stretch flex gap-[200px] items-center justify-center p-[24px] pointer-events-auto sticky top-0 ${is2 ? "" : "opacity-0"}`} data-name="Heading">
-          <div className="h-[29px] overflow-clip relative shrink-0 w-[74px]" data-name="Nav" data-node-id={is2 ? "2008:165" : "2008:117"}>
-            <p className="[word-break:break-word] absolute font-['Inter:Light',sans-serif] font-light leading-[normal] left-0 not-italic text-[24px] text-white top-0 whitespace-nowrap" data-node-id={is2 ? "I2008:165;2005:25" : "I2008:117;2005:25"}>
-              Home
-            </p>
-          </div>
-          <div className="h-[29px] overflow-clip relative shrink-0 w-[184px]" data-name="Nav" data-node-id={is2 ? "2008:166" : "2008:118"}>
-            <p className="[word-break:break-word] absolute font-['Inter:Light',sans-serif] font-light leading-[normal] left-0 not-italic text-[24px] text-white top-0 whitespace-nowrap" data-node-id={is2 ? "I2008:166;2005:25" : "I2008:118;2005:25"}>
-              About Exhibition
-            </p>
-          </div>
-          <div className="h-[29px] overflow-clip relative shrink-0 w-[187px]" data-name="Nav" data-node-id={is2 ? "2008:167" : "2008:119"}>
-            <p className="[word-break:break-word] absolute font-['Inter:Light',sans-serif] font-light leading-[normal] left-0 not-italic text-[24px] text-white top-0 whitespace-nowrap" data-node-id={is2 ? "I2008:167;2005:25" : "I2008:119;2005:25"}>
-              Special Lectures
-            </p>
-          </div>
-          <div className="h-[29px] relative shrink-0 w-[184px]" data-name="Nav" data-node-id={is2 ? "2008:168" : "2008:120"}>
-            <p className="[word-break:break-word] absolute font-['Inter:Light',sans-serif] font-light leading-[normal] left-0 not-italic text-[24px] text-white top-0 whitespace-nowrap" data-node-id={is2 ? "I2008:168;2005:25" : "I2008:120;2005:25"}>
-              Instagram Event
-            </p>
-          </div>
-          <div className="h-[29px] overflow-clip relative shrink-0 w-[94px]" data-name="Nav" data-node-id={is2 ? "2008:169" : "2008:121"}>
-            <p className="[word-break:break-word] absolute font-['Inter:Light',sans-serif] font-light leading-[normal] left-0 not-italic text-[24px] text-white top-0 whitespace-nowrap" data-node-id={is2 ? "I2008:169;2005:25" : "I2008:121;2005:25"}>
-              Reserve
-            </p>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
@@ -206,6 +199,7 @@ export default function Desktop() {
   const zoom = width < 768 ? 1 : Math.min(1, width / 1920);
   return (
     <main className="site-frame relative bg-black" style={{ zoom, width: zoom < 1 ? 1920 : undefined, height: "6618px" }} data-route="page" data-breakpoint="true" data-breakpoint-id="node-2008_211" data-height="6618" data-name="Desktop" data-node-id="2008:211" data-width="1920">
+      <SiteHeader />
       <Component1 className="absolute h-[1055px] left-0 right-0 top-0" />
       <Component2 className="absolute h-[560px] left-[43px] top-[1412px] w-[1474px]" />
       <Component3 className="absolute h-[928px] left-[111px] top-[2834px] w-[1698px]" />

@@ -85,7 +85,6 @@
   }
 
   .site-frame > [data-scene="Component1"] { min-height: calc(330px + 23vw); }
-  [data-scene="Component1"] > .pointer-events-none { inset: 0; height: 100%; }
   [data-scene="Component2"] > p { inset: 35% 6% auto; white-space: normal; font-size: 26px; }
 
   [data-scene]:is([data-scene="Component3"], [data-scene="Component4"], [data-scene="Component5"]) {
